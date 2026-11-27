@@ -1,0 +1,237 @@
+
+Disculpa si el bloque anterior no se visualizó correctamente. Te comparto el código completo separado en tres archivos (index.html, styles.css y app.js) dentro de una misma carpeta, lo que además te facilitará agregar tus imágenes y audios más adelante.
+1. index.html
+Html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Una historia ajena — Archivo narrativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="archive-nav">
+    <button class="nav-brand" data-go="portada" aria-label="Volver a la portada">
+      <span class="dot"></span>
+      <span>EXPEDIENTE // UNA HISTORIA AJENA</span>
+    </button>
+
+    <nav class="nav-chapters" aria-label="Navegación por capítulos">
+      <button class="nav-btn active" data-go="portada">Portada</button>
+      <button class="nav-btn" data-go="lluvia">I. Lluvia</button>
+      <button class="nav-btn" data-go="ausencia">II. Ausencia</button>
+      <button class="nav-btn" data-go="otro">III. Otro</button>
+      <button class="nav-btn" data-go="cierre">Cierre</button>
+    </nav>
+
+    <button class="audio-control" id="audioToggleBtn" aria-label="Reproducir o pausar sonido ambiental">
+      <span class="audio-bars"><span></span><span></span><span></span></span>
+      <span id="audioLabel">Audio: Pausa</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- PORTADA -->
+    <section id="view-portada" class="view-section active visible">
+      <div class="cover-wrapper">
+        <div class="cover-box">
+          <span class="archive-meta" id="cover-meta"></span>
+          <h1 class="cover-title" id="cover-title"></h1>
+          <p class="cover-subtitle" id="cover-subtitle"></p>
+          <div class="cover-note" id="cover-note"></div>
+
+          <button class="btn-primary" data-go="lluvia">
+            <span>Abrir archivo — Capítulo I</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="cover-index">
+          <button class="index-card" data-go="lluvia">
+            <span class="num">CAPÍTULO I</span>
+            <span class="name">Lluvia</span>
+            <span class="desc">Los años previos, el regreso de Antonio y la noche en la carretera.</span>
+          </button>
+          <button class="index-card" data-go="ausencia">
+            <span class="num">CAPÍTULO II</span>
+            <span class="name">Ausencia</span>
+            <span class="desc">Casi dos años en la habitación de un hospital a través de tres miradas.</span>
+          </button>
+          <button class="index-card" data-go="otro">
+            <span class="num">CAPÍTULO III</span>
+            <span class="name">Otro</span>
+            <span class="desc">El despertar, los planos de arquitectura y las huellas de alguien más.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO I: LLUVIA -->
+    <section id="view-lluvia" class="view-section">
+      <span class="archive-meta">CAPÍTULO I // ANTECEDENTES Y RUPTURA</span>
+      <h1 class="chapter-title">Lluvia</h1>
+      <p class="chapter-lead" id="lluvia-lead"></p>
+      <div class="prose" id="lluvia-prose"></div>
+
+      <div class="section-divider"></div>
+      <div class="block-heading">01. Registro fotográfico — Primeros años</div>
+      <div class="photo-grid" id="lluvia-photos"></div>
+
+      <div class="section-divider"></div>
+      <div class="block-heading">02. Archivo digital — Reencuentro (Facebook)</div>
+      <div class="fb-archive">
+        <div class="fb-header">
+          <span class="title">Registro recuperado // Conversación previa al regreso</span>
+          <span class="status" id="fb-counter">1 de 5 mensajes</span>
+        </div>
+        <div class="fb-messages" id="fb-messages"></div>
+        <div class="fb-footer">
+          <span class="fb-note" id="fb-archivist-note"></span>
+          <button class="btn-ghost" id="fb-next-btn">Revelar siguiente mensaje</button>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+      <div class="block-heading">03. Reconstrucción de escena — La carretera</div>
+      <div class="cinematic-banner" id="lluvia-highway">
+        <div class="rain-overlay"></div>
+        <div class="cinematic-content">
+          <span class="archive-meta">MATERIAL DE REFERENCIA // NOCHE DEL ACCIDENTE</span>
+          <h3 id="highway-title"></h3>
+          <p id="highway-desc"></p>
+        </div>
+      </div>
+
+      <div class="chapter-footer-nav">
+        <button class="btn-ghost" data-go="portada">← Volver a portada</button>
+        <button class="btn-primary" data-go="ausencia">Continuar a Capítulo II: Ausencia →</button>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO II: AUSENCIA -->
+    <section id="view-ausencia" class="view-section">
+      <span class="archive-meta">CAPÍTULO II // CASI DOS AÑOS DE ESPERA</span>
+      <h1 class="chapter-title">Ausencia</h1>
+      <p class="chapter-lead" id="ausencia-lead"></p>
+      <div class="prose" id="ausencia-prose"></div>
+
+      <div class="section-divider"></div>
+      <div class="block-heading">01. Línea de tiempo — El periodo de inconsciencia</div>
+      <div class="timeline-track" id="ausencia-timeline-nodes"></div>
+      <div class="timeline-detail" id="ausencia-timeline-detail"></div>
+
+      <div class="section-divider"></div>
+      <div class="block-heading">02. Testimonios de quienes permanecieron</div>
+      <div class="testimony-tabs" id="ausencia-tabs"></div>
+      <div class="testimony-panel" id="ausencia-testimony-panel"></div>
+
+      <div class="section-divider"></div>
+      <div class="block-heading">03. Registro de visitas y evolución paralela</div>
+      <p class="prose mb-1">
+        Las hojas de ingreso del hospital permiten cruzar dos trayectorias que nadie conectó en su momento: mientras el protagonista comenzaba a responder lentamente, Antonio se debilitaba con cada mes en Bogotá.
+      </p>
+      <div class="visit-chart" id="antonio-visits-chart"></div>
+
+      <div class="section-divider"></div>
+      <div class="block-heading">04. Documentos y fotografías hospitalarias</div>
+      <div class="photo-grid" id="ausencia-docs"></div>
+
+      <div class="chapter-footer-nav">
+        <button class="btn-ghost" data-go="lluvia">← Capítulo I: Lluvia</button>
+        <button class="btn-primary" data-go="otro">Continuar a Capítulo III: Otro →</button>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO III: OTRO -->
+    <section id="view-otro" class="view-section">
+      <span class="archive-meta">CAPÍTULO III // EL DESPERTAR Y LA EXTRAÑEZA</span>
+      <h1 class="chapter-title">Otro</h1>
+      <p class="chapter-lead" id="otro-lead"></p>
+      <div class="prose" id="otro-prose"></div>
+
+      <div class="section-divider"></div>
+      <div class="block-heading">01. Testimonios posteriores al despertar</div>
+      <div class="testimony-tabs" id="otro-tabs"></div>
+      <div class="testimony-panel" id="otro-testimony-panel"></div>
+
+      <div class="section-divider"></div>
+      <div class="block-heading">02. Planos arquitectónicos intervenidos (Estudio de Antonio)</div>
+      <div class="blueprint-container">
+        <div class="blueprint-svg-wrap">
+          <svg class="blueprint-svg" viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="30" width="440" height="260" fill="none" stroke="rgba(155,184,214,0.45)" stroke-width="1.5"/>
+            <line x1="210" y1="30" x2="210" y2="290" stroke="rgba(155,184,214,0.3)" stroke-width="1"/>
+            <line x1="210" y1="165" x2="470" y2="165" stroke="rgba(155,184,214,0.3)" stroke-width="1"/>
+            <path d="M 30 190 L 140 190 L 140 290" fill="none" stroke="rgba(155,184,214,0.3)" stroke-dasharray="4 4"/>
+            <text x="42" y="52" fill="rgba(155,184,214,0.5)" font-family="IBM Plex Mono" font-size="10">PLANTA BAJA // PROYECTO BOGOTÁ-04</text>
+
+            <g class="hotspot-btn active" data-bp="0" transform="translate(120, 110)">
+              <circle r="11"/>
+              <text text-anchor="middle" dy="4" fill="#fff" font-family="IBM Plex Mono" font-size="10">A</text>
+            </g>
+            <g class="hotspot-btn" data-bp="1" transform="translate(335, 95)">
+              <circle r="11"/>
+              <text text-anchor="middle" dy="4" fill="#fff" font-family="IBM Plex Mono" font-size="10">B</text>
+            </g>
+            <g class="hotspot-btn" data-bp="2" transform="translate(340, 225)">
+              <circle r="11"/>
+              <text text-anchor="middle" dy="4" fill="#fff" font-family="IBM Plex Mono" font-size="10">C</text>
+            </g>
+          </svg>
+        </div>
+        <div class="blueprint-info" id="blueprint-info"></div>
+      </div>
+
+      <div class="section-divider"></div>
+      <div class="block-heading">03. Objetos que activan fragmentos de memoria</div>
+      <div class="objects-grid" id="otro-objects-grid"></div>
+      <div class="testimony-panel" id="otro-object-detail"></div>
+
+      <div class="section-divider"></div>
+      <div class="block-heading">04. Lugares reconocidos sin haber estado allí y continuidad de la empresa</div>
+      <div class="photo-grid" id="otro-places"></div>
+
+      <div class="chapter-footer-nav">
+        <button class="btn-ghost" data-go="ausencia">← Capítulo II: Ausencia</button>
+        <button class="btn-primary" data-go="cierre">Ir al cierre del archivo →</button>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section id="view-cierre" class="view-section">
+      <div class="closing-box">
+        <span class="archive-meta">CIERRE DEL ARCHIVO // EXPEDIENTE ABIERTO</span>
+        <div class="prose" id="cierre-prose"></div>
+        <h2 class="closing-question" id="cierre-question"></h2>
+        <p class="closing-note" id="cierre-note"></p>
+
+        <div class="closing-actions">
+          <button class="btn-primary" data-go="portada">Volver al inicio del archivo</button>
+          <button class="btn-ghost" data-go="otro">Revisar Capítulo III</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PARA INSPECCIONAR FOTOGRAFÍAS Y DOCUMENTOS -->
+  <div class="modal-backdrop" id="archiveModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span class="archive-meta" id="modal-code"></span>
+        <button class="btn-ghost" id="closeModalBtn">Cerrar [ESC]</button>
+      </div>
+      <div class="photo-frame modal-media" id="modal-media"></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-desc" id="modal-desc"></p>
+    </div>
+  </div>
+
+  <audio id="ambientAudioEl" loop></audio>
+  <script src="app.js"></script>
+</body>
+</html>
